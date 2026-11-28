@@ -1,0 +1,50 @@
+Editor Real Terrain {version} pour Ski Lines
+
+Installation
+
+1. Utilisez le jeu complet sur Windows x64. Le mod utilise BepInEx 5.4.23.6.
+2. Dans Steam, ouvrez Ski Lines > Gérer > Parcourir les fichiers locaux.
+   Ce dossier contient Ski Lines.exe.
+3. Si BepInEx est déjà actif, passez à l’étape 4. Sinon, téléchargez
+   BepInEx Windows x64, extrayez son contenu dans le dossier du jeu,
+   lancez Ski Lines une fois, puis quittez-le.
+   https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip
+4. Jeu fermé, extrayez le dossier BepInEx de ce ZIP à la racine du jeu
+   et fusionnez-le avec le dossier BepInEx existant. La DLL se trouve dans
+   BepInEx/plugins/EditorRelief/SkiLines.EditorRelief.dll
+5. Lancez le jeu, ouvrez Jouer puis la création de carte dans Workshop.
+   Pour une carte personnalisée existante, cliquez sur Importer dans l’éditeur.
+
+Le chargement de la carte et du relief et la recherche par nom
+utilisent Internet.
+
+Sélection de la carte
+
+Tracez un rectangle pour voir sa largeur et la taille jouable conseillée. Sur une nouvelle carte, Auto suit le cadrage. Choisissez une taille pour la conserver même si vous recadrez. Un brouillon existant reprend sa taille enregistrée.
+
+Aperçu du relief
+
+À l’étape 2, cliquez sur Difficulté en descente directe. Les quatre couleurs
+estiment la difficulté entre deux courbes en descendant droit dans la pente.
+Un second clic retrouve le même relief. Une traversée peut être plus facile.
+
+Les altitudes minimale et maximale viennent du relief réel. Modifiez-les ou restaurez les valeurs extraites. Choisissez 20, 40, 60, 80 ou 100 strates pour lire le dénivelé total et les mètres approximatifs par strate.
+
+À l’étape 3, le curseur choisit le nombre de suggestions dorées. Cliquez sur Ajouter pour les retenir en blanc. Le badge indique le jour prévu pour chaque lieu. Survolez-le pour voir son heure d’arrivée. Jusqu’à quatre stations de vallée peuvent être retenues, départ compris, selon les accès publics cartographiés et leur espacement.
+
+Après un premier import, Importer rouvre directement les points d’intérêt du brouillon. À l’étape 4, vérifiez le relief, la palette, les POI présents au départ et le total à importer. Le jeu ouvre les destinations progressivement selon le calendrier enregistré dans la carte. Revenez à l’étape 3 pour ajouter les suggestions encore en attente.
+
+Retrait
+
+Fermez le jeu et supprimez la DLL du mod à l’emplacement indiqué
+à l’étape 4.
+
+Sources des données
+
+Fond Esri World Topographic Map — https://www.arcgis.com/home/item.html?id=6e850093c837475e8c23d905ac43b7d0
+Altitudes Mapzen Terrain Tiles — https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Recherche Photon — https://github.com/komoot/photon
+Données OpenStreetMap — https://www.openstreetmap.org/copyright
+Sentinel-2 Land Cover 2024 © Impact Observatory, Microsoft, Esri — CC BY 4.0
+https://www.arcgis.com/home/item.html?id=cfcb7609de5f478eb7666240902d4d3d
+https://creativecommons.org/licenses/by/4.0/
