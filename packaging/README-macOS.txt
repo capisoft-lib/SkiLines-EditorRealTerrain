@@ -17,6 +17,7 @@ Installation
    BepInEx/plugins/EditorRelief/SkiLines.EditorRelief.dll
 4. Make run_bepinex.sh executable in Terminal. For the default library:
    chmod u+x "$HOME/Library/Application Support/Steam/steamapps/common/Ski Lines/run_bepinex.sh"
+   Open run_bepinex.sh in a text editor and set executable_name="Ski Lines.app".
    On Intel, set archpreference="x86_64" in run_bepinex.sh.
 5. In Steam > Properties > General > Launch Options, enter the absolute
    script path in quotes, followed by %command%. Replace <username>:

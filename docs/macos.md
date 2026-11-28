@@ -13,15 +13,15 @@ Use the full native Mac version of Ski Lines. The game requires macOS 14 or late
    chmod u+x "$HOME/Library/Application Support/Steam/steamapps/common/Ski Lines/run_bepinex.sh"
    ```
 
-5. In **Steam → Ski Lines → Properties → General → Launch Options**, enter the absolute script path in quotes followed by `%command%`. For example, replace `<username>` with your macOS account name:
+5. Open `run_bepinex.sh` in a text editor and set `executable_name="Ski Lines.app"`. For the tested Intel Mac, also set `archpreference="x86_64"`. Apple Silicon was not tested; the universal loader's default is `arm64,x86_64`.
+
+6. In **Steam → Ski Lines → Properties → General → Launch Options**, enter the absolute script path in quotes followed by `%command%`. For example, replace `<username>` with your macOS account name:
 
    ```text
    "/Users/<username>/Library/Application Support/Steam/steamapps/common/Ski Lines/run_bepinex.sh" %command%
    ```
 
-   For the tested Intel Mac, the script's `archpreference` was set to `x86_64`. Apple Silicon was not tested; the universal loader's default is `arm64,x86_64`.
-
-6. Launch through Steam. Check `BepInEx/LogOutput.log` for `Loading [Editor Real Terrain 1.16.4]` and the message confirming detection of the full game's editor. Open **Play → Workshop → Create Level**. For an existing custom level, select **Import** in the editor. Continue with the [four-screen import guide](guide.md#1-frame-the-resort).
+7. Launch through Steam. Check `BepInEx/LogOutput.log` for `Loading [Editor Real Terrain 1.16.4]` and the message confirming detection of the full game's editor. Open **Play → Workshop → Create Level**. For an existing custom level, select **Import** in the editor. Continue with the [four-screen import guide](guide.md#1-frame-the-resort).
 
 The game app bundle does not need to be modified. To disable the loader, clear the Steam launch option. To remove only this plugin, close the game and remove `BepInEx/plugins/EditorRelief/SkiLines.EditorRelief.dll`.
 
