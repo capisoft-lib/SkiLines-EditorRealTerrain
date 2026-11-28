@@ -4,6 +4,8 @@ This guide follows **Portes du Soleil** through the four screens of the import w
 
 ## Install on Windows
 
+For the native Mac game, follow the [macOS installation guide](macos.md), then continue with [1. Frame the resort](#1-frame-the-resort).
+
 1. Close Ski Lines. In Steam, open **Ski Lines → Manage → Browse local files**. Keep the folder containing `Ski Lines.exe` open.
 2. If BepInEx 5 is already installed, go to step 3. Otherwise, extract **BepInEx 5.4.23.6 for Windows x64** into the game folder. Launch Ski Lines once, then close it. [Download BepInEx](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip)
 3. Download the mod ZIP from **Assets** on the latest release. Extract its `BepInEx` folder into the same game folder, merging the folders. The plugin should be at `BepInEx/plugins/EditorRelief/SkiLines.EditorRelief.dll`. Use the same steps to update. [Latest Windows release](https://github.com/capisoft-lib/SkiLines-EditorRealTerrain/releases/latest)
