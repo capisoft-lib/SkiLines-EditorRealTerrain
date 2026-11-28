@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SkiLines.EditorRelief</AssemblyName>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <Version>1.16.3</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameDir Condition="'$(GameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Ski Lines</GameDir>
+    <ManagedDir>$(GameDir)/Ski Lines_Data/Managed</ManagedDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(GameDir)/BepInEx/core</BepInExDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="EditorReliefPlugin.cs" />
+    <Compile Include="EditorReliefLocale.cs" />
+    <Compile Include="EditorReliefScenery.cs" />
+    <Compile Include="EditorReliefSceneryStage.cs" />
+    <Compile Include="EditorReliefPoiStage.cs" />
+    <Compile Include="EditorReliefPoiSchedule.cs" />
+    <Compile Include="EditorReliefTerrainPois.cs" />
+    <Compile Include="EditorReliefPois.cs" />
+    <Compile Include="EditorReliefPlaces.cs" />
+    <Compile Include="EditorReliefDifficulty.cs" />
+    <Compile Include="EditorReliefPreview.cs" />
+    <Compile Include="EditorReliefContours.cs" />
+    <Compile Include="EditorReliefSnow.cs" />
+    <Compile Include="EditorReliefForest.cs" />
+    <Compile Include="EditorReliefTerrain.cs" />
+    <Compile Include="EditorReliefWindow.cs" />
+    <Compile Include="EditorReliefLayout.cs" />
+    <Compile Include="EditorReliefMapSize.cs" />
+    <Reference Include="BepInEx"><HintPath>$(BepInExDir)/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDir)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(ManagedDir)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(ManagedDir)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(ManagedDir)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(ManagedDir)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(ManagedDir)/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(ManagedDir)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(ManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(ManagedDir)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(ManagedDir)/UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
