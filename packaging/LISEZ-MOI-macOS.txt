@@ -1,0 +1,57 @@
+Editor Real Terrain {version} pour Ski Lines — macOS
+
+Testé sur Mac Intel, macOS 15.7.7, avec le jeu complet natif et BepInEx
+5.4.23.6. Apple Silicon n’a pas été validé. La DLL du mod est commune
+avec Windows ; le chargeur BepInEx doit correspondre au système.
+
+Installation
+
+1. Fermez Ski Lines. Dans Steam, ouvrez Propriétés > Fichiers installés >
+   Parcourir. Gardez ouvert le dossier contenant Ski Lines.app.
+2. Installez BepInEx 5.4.23.6 pour macOS universal à côté de Ski Lines.app.
+   N’utilisez pas BepInEx Windows avec le jeu Mac natif. Si un chargeur est
+   déjà installé, vérifiez sa version avant de le remplacer.
+   https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_macos_universal_5.4.23.6.zip
+3. Copiez le dossier BepInEx de ce ZIP dans le même dossier du jeu.
+   La DLL doit se trouver ici :
+   BepInEx/plugins/EditorRelief/SkiLines.EditorRelief.dll
+4. Dans Terminal, rendez run_bepinex.sh exécutable. Bibliothèque standard :
+   chmod u+x "$HOME/Library/Application Support/Steam/steamapps/common/Ski Lines/run_bepinex.sh"
+   Sur Intel, définissez archpreference="x86_64" dans run_bepinex.sh.
+5. Dans Steam > Propriétés > Général > Options de lancement, indiquez
+   le chemin absolu du script entre guillemets, suivi de %command%.
+   Remplacez <username> par votre nom de compte macOS :
+   "/Users/<username>/Library/Application Support/Steam/steamapps/common/Ski Lines/run_bepinex.sh" %command%
+6. Lancez le jeu depuis Steam. Dans BepInEx/LogOutput.log, vérifiez :
+   Loading [Editor Real Terrain {version}]
+   Ouvrez Jouer, descendez jusqu’à Workshop et créez une carte. Pour une
+   carte personnalisée existante, utilisez Importer dans l’éditeur.
+
+Guide de création de carte
+
+https://github.com/capisoft-lib/SkiLines-EditorRealTerrain/blob/v{version}/docs/guide.md
+Installation Mac et périmètre des tests :
+https://github.com/capisoft-lib/SkiLines-EditorRealTerrain/blob/v{version}/docs/macos.md
+
+Cadrez la zone, prévisualisez le relief, chargez les pistes et lieux, puis
+ajoutez les points d’intérêt suggérés avant de confirmer l’import. Les
+chargements géographiques nécessitent Internet. Les cartes enregistrées
+utilisent le format natif du jeu. Le mod sert à importer les données ; il
+n’est pas nécessaire pour jouer à ces cartes.
+
+Retrait
+
+Fermez le jeu et retirez uniquement la DLL indiquée à l’étape 3. Pour
+désactiver BepInEx lui-même, effacez aussi l’option de lancement Steam.
+L’installation ne demande aucune modification de Ski Lines.app ni la
+désactivation des protections de sécurité macOS.
+
+Sources des données
+
+Fond Esri World Topographic Map — https://www.arcgis.com/home/item.html?id=6e850093c837475e8c23d905ac43b7d0
+Altitudes Mapzen Terrain Tiles — https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Recherche Photon — https://github.com/komoot/photon
+Données OpenStreetMap — https://www.openstreetmap.org/copyright
+Sentinel-2 Land Cover 2024 © Impact Observatory, Microsoft, Esri — CC BY 4.0
+https://www.arcgis.com/home/item.html?id=cfcb7609de5f478eb7666240902d4d3d
+https://creativecommons.org/licenses/by/4.0/
