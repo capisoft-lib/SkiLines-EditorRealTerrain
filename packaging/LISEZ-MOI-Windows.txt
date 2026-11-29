@@ -28,7 +28,7 @@ Aperçu du relief
 estiment la difficulté entre deux courbes en descendant droit dans la pente.
 Un second clic retrouve le même relief. Une traversée peut être plus facile.
 
-Les altitudes minimale et maximale viennent du relief réel. Modifiez-les ou restaurez les valeurs extraites. Choisissez 20, 40, 60, 80 ou 100 strates pour lire le dénivelé total et les mètres approximatifs par strate.
+Choisissez 20, 40, 60, 80 ou 100 strates. Le curseur Écart entre les strates règle la distance verticale en mètres entiers. Avec 100 strates de 5 m, le dénivelé est de 500 m. Le curseur met à jour les deux altitudes. Auto rétablit les bornes mesurées.
 
 À l’étape 3, le curseur choisit le nombre de suggestions dorées. Cliquez sur Ajouter pour les retenir en blanc. Le badge indique le jour prévu pour chaque lieu. Survolez-le pour voir son heure d’arrivée. Jusqu’à quatre stations de vallée peuvent être retenues, départ compris, selon les accès publics cartographiés et leur espacement.
 
