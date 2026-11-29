@@ -16,7 +16,7 @@ namespace SkiLinesModding;
 public sealed class EditorReliefPlugin : BaseUnityPlugin
 {
     private const string Id = "local.skilines.editorrelief";
-    internal const string Version = "1.16.4";
+    internal const string Version = "1.16.5";
     private static readonly Type EditorType = typeof(LevelEditorController);
     private static readonly FieldInfo Package = AccessTools.Field(EditorType, "_package");
     private static readonly FieldInfo Regions = AccessTools.Field(EditorType, "_regions");
