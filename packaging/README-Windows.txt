@@ -29,7 +29,7 @@ In step 2, click Fall-line difficulty to show or hide the overlay. Its four
 colours estimate the difficulty of skiing straight downhill between contours.
 Turn it off to compare the same terrain. A traverse can be easier.
 
-The minimum and maximum elevations come from the real terrain. Edit them or restore the measured values. Choose 20, 40, 60, 80 or 100 bands and read the total relief and approximate metres per band.
+Choose 20, 40, 60, 80 or 100 bands. Move Band spacing to choose the gap in whole metres. For example, 100 bands at 5 m give 500 m of total relief. The slider updates both altitude fields. Auto restores the measured minimum and maximum.
 
 In step 3, use the slider to choose how many suggestions appear in gold. Click Add to keep them in white. Each marker shows its opening day. Hover over it for the exact time. Up to four valley stations can be selected, including the starting station, depending on mapped public access and spacing.
 
