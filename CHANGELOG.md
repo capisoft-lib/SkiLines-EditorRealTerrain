@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.5
+
+- Restore the **Band spacing** slider in the terrain preview, including 5 m spacing.
+- Recalculate and display the minimum and maximum altitudes as spacing changes. **Auto** restores the measured range.
+- Save the resulting altitudes and band count in the native Workshop format so players can open the map in the base game.
+
 ## 1.16.4
 
 - Document and package installation for the native Mac game using BepInEx 5.4.23.6 for macOS.

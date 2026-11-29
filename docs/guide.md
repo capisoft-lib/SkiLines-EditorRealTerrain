@@ -23,6 +23,8 @@ The dimensions below the map describe the real area. **Auto** recommends a playa
 
 Start with the measured minimum and maximum elevations. Change either value to stretch or compress the vertical scale. **Auto** beside the elevation fields restores the measured range. Choose 20, 40, 60, 80 or 100 contour bands. In the example below, 2,774 m of relief divided into 40 bands gives **69.35 m per band**.
 
+Move **Band spacing** to set the vertical gap in whole metres. With 100 bands, **5 m** gives 500 m of total relief. The two altitude fields update as you move the slider. The new range stays centred on your current range where possible, within the game's 0–10,000 m bounds. Ski Lines reads the exported altitudes and band count directly from the Workshop map.
+
 - **Fall-line difficulty** colours the estimated difficulty of skiing straight downhill. A route drawn across that slope can be easier.
 - **Generate snow** enables snow. Move **Snowline** to a specific altitude or leave it on Auto for the region setting. To change snow already painted on a draft, select **Replace existing snow**.
 - **Import mapped forests** uses satellite tree cover. **Tree density** adjusts the preview from 0% to 200%, with 100% as the baseline. With mapped forests off, it scales the trees already on the draft.

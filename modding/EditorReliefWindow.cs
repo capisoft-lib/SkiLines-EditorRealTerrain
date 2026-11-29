@@ -48,7 +48,7 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
     private readonly Image[] gradeSwatches = new Image[4];
     private Toggle showDifficulty;
     private RectTransform outline, selectionControls, previewControls, navigation, rotationControls, palettePopup;
-    private TextMeshProUGUI heading, contourValue, statusText, sizeText, previewSizeText, placeStatus, rotationValue;
+    private TextMeshProUGUI heading, contourCountValue, contourValue, statusText, sizeText, previewSizeText, placeStatus, rotationValue;
     private RectTransform terrainSpinner, searchSpinner;
     private TMP_InputField coordinates, placeQuery;
     private Button nativePrimary, nativeSecondary;
@@ -58,12 +58,13 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
     private readonly TextMeshProUGUI[] placeNames = new TextMeshProUGUI[EditorReliefPlaces.Limit];
     private readonly TextMeshProUGUI[] placeDetails = new TextMeshProUGUI[EditorReliefPlaces.Limit];
     private EditorReliefPlaces.Result[] places;
-    private Slider contours, rotation;
+    private Slider contours, contourSpacing, rotation;
     private int contourLevels;
     private TMP_InputField minimumAltitude, maximumAltitude;
     private TextMeshProUGUI altitudeSummary;
     private Button resetAltitude;
     private ReliefAltitudeRange extractedAltitude;
+    private float altitudeCenter;
     private ReliefExtent altitudeExtent;
     private float[] mapMeters;
     private Texture2D mapTexture, previewTexture;
@@ -215,16 +216,21 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
         useAutomaticMapSize = newDraft && !EditorReliefContours.TryReadExtent(initial.description, out _);
         BuildMapSizeChoices();
         contourLevels = HeightMap.NormalizeContourLevels(initial.contourLevels);
-        showDifficulty = Option(previewControls, "FallLineDifficulty", ReliefText.FallLineDifficulty, 565, false, 66);
+        showDifficulty = Option(previewControls, "FallLineDifficulty", ReliefText.FallLineDifficulty, 653, false, 57);
         showDifficulty.onValueChanged.AddListener(_ => redrawPreview = true);
-        Label(Place(previewControls, "ContourLabel", 22, 62, 170, 34), Get(ReliefText.ContourCount), 17, true);
-        contours = MakeSlider(Place(previewControls, "Contours", 194, 62, 198, 34), 1, HeightMap.MaxContourLevels / 20, contourLevels / 20);
-        contourValue = Label(Place(previewControls, "ContourInterval", 399, 55, 161, 48), "", 16, true);
+        Label(Place(previewControls, "ContourLabel", 22, 51, 211, 24), Get(ReliefText.ContourCount), 16, true);
+        contours = MakeSlider(Place(previewControls, "Contours", 22, 73, 150, 29), 1, HeightMap.MaxContourLevels / 20, contourLevels / 20);
+        contourCountValue = Label(Place(previewControls, "ContourCountValue", 180, 73, 43, 29), "", 16, true);
         contours.onValueChanged.AddListener(value =>
         {
             contourLevels = 20 * Mathf.RoundToInt(value);
             ContoursChanged();
         });
+        Label(Place(previewControls, "ContourSpacingLabel", 259, 51, 270, 24), Get(ReliefText.ContourSpacing), 16, true);
+        contourSpacing = MakeSlider(Place(previewControls, "ContourSpacing", 259, 73, 205, 29), 1, MaxContourSpacing, 1);
+        contourValue = Label(Place(previewControls, "ContourInterval", 472, 73, 72, 29), "", 16, true);
+        Label(Place(previewControls, "ContourSpacingHelp", 553, 75, 365, 29), Get(ReliefText.ContourSpacingHelp), 14);
+        contourSpacing.onValueChanged.AddListener(ChangeContourSpacing);
         var rangeRow = Place(previewControls, "AltitudeRange", 22, PreviewMapTop, MapWidth, AltitudeRowHeight);
         minimumAltitude = AltitudeField(rangeRow, "Minimum", ReliefText.MinimumAltitude, 0);
         maximumAltitude = AltitudeField(rangeRow, "Maximum", ReliefText.MaximumAltitude, 237);
@@ -726,8 +732,17 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
         import.interactable = false;
     }
 
-    private void SetAltitude(ReliefAltitudeRange range)
+    private void ChangeContourSpacing(float metres)
     {
+        if (selectedHeights == null) return;
+        int span = Mathf.RoundToInt(metres) * contourLevels;
+        int minimum = Mathf.Clamp(Mathf.RoundToInt(altitudeCenter - span * .5f), 0, MapData.MaxAllowedAltitudeMeters - span);
+        SetAltitude(new ReliefAltitudeRange(minimum, minimum + span), preserveCenter: true);
+    }
+
+    private void SetAltitude(ReliefAltitudeRange range, bool preserveCenter = false)
+    {
+        if (!preserveCenter) altitudeCenter = (range.Minimum + range.Maximum) * .5f;
         selectedAltitude = range;
         altitudeExtent = selection;
         minimumAltitude.SetTextWithoutNotify(range.Minimum.ToString("0", Culture));
@@ -814,11 +829,22 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
         }
     }
 
+    private int MaxContourSpacing => MapData.MaxAllowedAltitudeMeters / contourLevels;
+
     private void ContoursChanged()
     {
+        contourCountValue.text = contourLevels.ToString(Culture);
         if (selectedHeights != null)
         {
-            contourValue.text = Format(ReliefText.BandSpacing, contourLevels, selectedAltitude.Span / contourLevels);
+            float spacing = selectedAltitude.Span / contourLevels;
+            // Updating the slider bounds must not edit a range restored from the draft or entered by hand.
+            if (contourSpacing.maxValue != MaxContourSpacing)
+            {
+                contourSpacing.SetValueWithoutNotify(contourSpacing.minValue);
+                contourSpacing.maxValue = MaxContourSpacing;
+            }
+            contourSpacing.SetValueWithoutNotify(Mathf.RoundToInt(spacing));
+            contourValue.text = Format(ReliefText.SpacingMetres, spacing);
         }
         redrawPreview = true;
     }
@@ -909,7 +935,7 @@ internal sealed partial class EditorReliefWindow : MonoBehaviour
         sizeButton.interactable = ready;
         automaticSizeButton.interactable = ready && HasSelection && !useAutomaticMapSize;
         showDifficulty.interactable = ready;
-        contours.interactable = ready;
+        contours.interactable = contourSpacing.interactable = ready;
         minimumAltitude.interactable = maximumAltitude.interactable = resetAltitude.interactable = ready;
         import.interactable = ready;
         paletteButton.interactable = ready;
